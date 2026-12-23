@@ -73,6 +73,9 @@ namespace HardModePatch.Core
         public static readonly Rule BakeryVanillaMargins = new Rule("bakery_vanilla_margins", Targets.Bakery, true);
         public static readonly Rule HyperrealMapReturnFix = new Rule("hyperreal_map_return_fix", Targets.Hyperreal, true);
 
+        // Alcware Seasons: its season comes from Real Life Overhaul's calendar, so the snow falls in RLO's winter.
+        public static readonly Rule SeasonsFollowRlo = new Rule("seasons_follow_rlo", Targets.AlcwareSeasons, true);
+
         // Internet Cafe: off-screen customers limited by the PCs, two 30-minute sessions per PC per hour.
         public static readonly Rule CafePcCapacity = new Rule("cafe_pc_capacity", Targets.InternetCafe, true);
 
@@ -97,6 +100,7 @@ namespace HardModePatch.Core
             AmbienceScalesWithDemand,
             BakeryVanillaMargins,
             HyperrealMapReturnFix,
+            SeasonsFollowRlo,
             CafePcCapacity,
             VendingProtectRivalFurniture,
             BankTaxWithdrawals, BankNoEmergencyBorrowing, BankHonestCreditScores, BankProductLimits, BankNoRemoteRequests

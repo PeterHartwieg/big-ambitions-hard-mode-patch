@@ -1,5 +1,9 @@
 # HART. Mod Pack Patch changelog
 
+## Unreleased
+
+- Alcware - Seasons follows Real Life Overhaul's calendar: its snow, leaves, storms, clothing, badge and product demand now match the season RLO's weather is in. Before, the two agreed on 16 of 60 days. On by default, and only with both mods and a reviewed RLO version (0.45.0 or 0.49.0). A save you already play may jump to another season. Checked offline, not yet in the game.
+
 ## 0.5.0 (22 October 2026), first Workshop release
 
 - BizMan now shows RLO utility closure reasons, including pending internet installation, instead of only “temporarily closed”. This default-on display option leaves closure and billing rules unchanged; unsupported or unknown reasons keep the original message.
