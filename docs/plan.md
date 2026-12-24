@@ -101,9 +101,9 @@ Only 16 of 60 days agree. Without the patch, Day 1 is spring in the picture and 
 
 **Option.** `seasons_follow_rlo`, on by default. Off restores Alcware's calendar at once, because nothing is saved. Alcware applies demand once a day, so a switch clears its `lastDay` and its next clock tick applies demand again. Like the other compatibility rules it isn't in the series preset.
 
-**Checks.** 23 new core tests (193 in all). `tools/SeasonsCheck` runs Alcware's own code against RLO's own rule: 17 checks with 0.49.0 and with 0.45.0 (16 of 60 days agree before, 60 of 60 after; every day of two years for every year length from 8 to 365) and 6 with an unreviewed RLO. None of it ran in the game.
+**Checks.** 23 new core tests (193 in all). `tools/SeasonsCheck` runs Alcware's own code against RLO's own rule: 17 checks with 0.49.0 and with 0.45.0 (16 of 60 days agree before, 60 of 60 after; every day of two years for every year length from 8 to 365) and 6 with an unreviewed RLO. These run outside the game.
 
-**In game, still to do.** Disposable save with both mods and a reviewed RLO: day 1 shows Winter on the badge and in RLO's weather line in `Player.log`. Skip to day 12: Spring on both, snow gone, spring demand. Switch the option off and on during a day. Check the badge count and a save and reload.
+**In game.** Test rig, 24 December 2026, RLO 0.45.0, days 3 to 12 of a 60-day year, before and after the patch: badge, demand, snow, the option off and on within a day, save and reload, and the change to spring on day 12 all follow RLO. [Results, screenshots and logs](evidence/alcware-seasons-2026-12-24/README.md). Still to do: day 1 of a new game, the switch clicked on the Mods page, and RLO 0.49.0.
 
 **Unchanged.** The series goal stays 15 consecutive days at #1 on the leaderboard, an explicit number of days, not "one season".
 

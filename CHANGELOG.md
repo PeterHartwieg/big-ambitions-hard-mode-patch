@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Alcware - Seasons follows Real Life Overhaul's calendar: its snow, leaves, storms, clothing, badge and product demand now match the season RLO's weather is in. Before, the two agreed on 16 of 60 days. On by default, and only with both mods and a reviewed RLO version (0.45.0 or 0.49.0). A save you already play may jump to another season. Checked offline, not yet in the game.
+- Alcware - Seasons follows Real Life Overhaul's calendar: its snow, leaves, storms, clothing, badge and product demand now match the season RLO's weather is in. Before, the two agreed on 16 of 60 days. On by default, and only with both mods and a reviewed RLO version (0.45.0 or 0.49.0). A save you already play may jump to another season. Checked in the test rig with RLO 0.45.0 from day 3 to day 12 of a 60-day year; RLO 0.49.0 and other year lengths were checked offline only.
 
 ## 0.5.0 (22 October 2026), first Workshop release
 

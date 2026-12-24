@@ -29,7 +29,7 @@ This addresses the leading hypothesis for Peter's 19 October report of darkness 
 
 The workaround retains its exact reviewed Hyperreal/game/Unity/HDRP binary requirements. Unknown binaries leave Hyperreal unpatched. `Player.log` records `Hyperreal map return: reset exposure history...` once when it acts. Loading another save restores the map-close subscription; scene changes, game-event initialization, Hyperreal reset and option changes cancel pending returns.
 
-## Alcware Seasons on Real Life Overhaul's calendar (not in 0.5.0; awaiting playtest)
+## Alcware Seasons on Real Life Overhaul's calendar (not in 0.5.0)
 
 [Alcware - Seasons](https://steamcommunity.com/sharedfiles/filedetails/?id=3803289067) draws the season and shifts demand for 27 products. Real Life Overhaul has seasons too, which drive its weather, utility use, travel and summer jobs. Alcware starts in spring on day 1, RLO in midwinter, so in a 60-day year they agree on 16 days: day 1 is spring in the picture and winter in RLO's weather.
 
@@ -37,6 +37,7 @@ With **Seasons follow Real Life Overhaul's calendar** on (`seasons_follow_rlo`, 
 
 - It needs a [reviewed RLO version](#real-life-overhaul-versions). With another one, or without RLO, Alcware keeps its own calendar and the options page says so.
 - Alcware's "Days per season" now only scales the day count on its badge. Set it to a quarter of your year (15, its default, in a 60-day year). With another value the count skips or repeats days, and `Player.log` names the value to set. This mod doesn't change it.
+- Checked in the test rig with RLO 0.45.0, winter into spring in a 60-day year ([results](docs/evidence/alcware-seasons-2026-12-24/README.md)). RLO 0.49.0 and other year lengths were checked offline only.
 
 ## Optional rent rebalance (outside the HART preset)
 
