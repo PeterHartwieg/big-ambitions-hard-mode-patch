@@ -36,7 +36,7 @@ namespace HardModePatch
                 patcher = new Patcher(new Harmony(HarmonyId), new ITargetPatch[]
                 {
                     new HardcoreAmbitionsPatch(), new MeaningfulAmbiencePatch(), new BakeryPatch(),
-                    new InternetCafePatch(), new VendingMachinesPatch(), new EmpireBankPatch(), new HyperrealPatch(), new RealLifeOverhaulPatch()
+                    new InternetCafePatch(), new VendingMachinesPatch(), new EmpireBankPatch(), new HyperrealPatch(), new AlcwareSeasonsPatch(), new RealLifeOverhaulPatch()
                 });
                 patcher.Start();
                 RealLifeOverhaulPatch.ReportAvailability();

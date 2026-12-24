@@ -1,0 +1,56 @@
+213: [HART. Mode Patch] Real Life Overhaul 0.45.0 (2f360a365cf7915f): a reviewed version; factory diplomas, running costs, owner job pay, the hotel rule and the calendar for Alcware Seasons can run.
+217: [HART. Mode Patch] Alcware Seasons: RLO's calendar found; rule on (its seasons follow RLO's).
+218: [HART. Mode Patch] Alcware - Seasons (d56a88d2c5aff831): verified version, patched.
+343: [HART. Mode Patch] Alcware Seasons: following RLO's 60-day year (Spring 15, Summer 15, Autumn 15, Winter 15 days).
+417: [SeasonsProbe] option seasons_follow_rlo is registered, default on
+418: [SeasonsProbe] day 3 06:00 badge "none yet", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+429: [SeasonsProbe] day 3 06:00 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+711: [SeasonsProbe] day 3 06:00 badge "Winter [7/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+728: [Mod:RealLifeOverhaul] Weather: Storm, None, Winter: accidents x1.90, crime x0.70, sight x0.70, street life x0.00, grip x0.72, traffic speed x0.80.
+774: [SeasonsProbe] day 3 06:20 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+776: [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+882: [SeasonsProbe] day 4 00:09 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+897: [SeasonsProbe] day 4 00:19 badge "Winter [8/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+938: [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+939: [SeasonsProbe] day 4 07:29 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+942: [Mod:RealLifeOverhaul] Weather: Rain, None, Winter: accidents x1.50, crime x0.85, sight x0.85, street life x0.60, grip x0.82, traffic speed x0.88.
+950: [SeasonsProbe] switching seasons_follow_rlo off
+953: [SeasonsProbe] day 4 10:16 badge "Spring [4/15]", RLO Winter, snowing False, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+958: [SeasonsProbe] switching seasons_follow_rlo on
+968: [SeasonsProbe] day 4 12:15 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1057: [SeasonsProbe] day 5 00:00 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1070: [SeasonsProbe] day 5 00:10 badge "Winter [9/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1096: [SeasonsProbe] day 5 05:20 badge "Winter [9/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1097: [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+1110: [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+1225: [SeasonsProbe] day 6 00:00 badge "Winter [9/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1230: [SeasonsProbe] day 6 00:10 badge "Winter [10/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1394: [Mod:RealLifeOverhaul] Weather: Rain, None, Winter: accidents x1.50, crime x0.85, sight x0.85, street life x0.60, grip x0.82, traffic speed x0.88.
+1414: [SeasonsProbe] day 7 00:00 badge "Winter [10/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1421: [SeasonsProbe] day 7 00:10 badge "Winter [11/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1557: [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+1558: [SeasonsProbe] day 7 20:57 badge "Winter [11/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1565: [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+1594: [SeasonsProbe] day 8 00:05 badge "Winter [11/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1599: [SeasonsProbe] day 8 00:15 badge "Winter [12/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1781: [SeasonsProbe] day 9 00:02 badge "Winter [12/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1790: [SeasonsProbe] day 9 00:12 badge "Winter [13/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1847: [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+1850: [SeasonsProbe] day 9 11:07 badge "Winter [13/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1851: [Mod:RealLifeOverhaul] Weather: Rain, None, Winter: accidents x1.50, crime x0.85, sight x0.85, street life x0.60, grip x0.82, traffic speed x0.88.
+1970: [SeasonsProbe] day 10 00:08 badge "Winter [13/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+1980: [SeasonsProbe] day 10 00:18 badge "Winter [14/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2009: [SeasonsProbe] day 10 04:23 badge "Winter [14/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2016: [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+2147: [SeasonsProbe] day 11 00:02 badge "Winter [14/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2154: [SeasonsProbe] day 11 00:12 badge "Winter [15/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2331: [SeasonsProbe] day 11 12:00 badge "none yet", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2338: [SeasonsProbe] day 11 12:00 badge "Winter [15/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2495: [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+2592: [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+2596: [SeasonsProbe] day 11 18:49 badge "Winter [15/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2598: [Mod:RealLifeOverhaul] Weather: Storm, None, Winter: accidents x1.90, crime x0.70, sight x0.70, street life x0.00, grip x0.72, traffic speed x0.80.
+2660: [SeasonsProbe] day 12 00:09 badge "Winter [15/15]", RLO Spring, snowing True, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2673: [SeasonsProbe] day 12 00:19 badge "Spring [1/15]", RLO Spring, snowing False, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+2685: [Mod:RealLifeOverhaul] Weather: Mist, None, Spring: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+2691: [Mod:RealLifeOverhaul] Weather: Dry, None, Spring: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.

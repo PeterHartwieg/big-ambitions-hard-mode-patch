@@ -79,6 +79,7 @@ namespace HardModePatch
                 options.AddSplitter()
                     .AddHeader("hardmode_target_" + target.Key)
                     .AddHeader(StateKey(patcher == null ? TargetState.Missing : patcher.StateOf(target)));
+                if (target == Targets.AlcwareSeasons && AlcwareSeasonsPatch.Applied) options.AddHeader(RloGate.Accepted ? "hardmode_seasons_length" : "hardmode_seasons_no_calendar");
                 foreach (var rule in Rules.All.Where(r => r.Target == target))
                 {
                     AddRule(options, rule);

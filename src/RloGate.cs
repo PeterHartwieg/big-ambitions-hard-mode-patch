@@ -7,11 +7,11 @@ using UI.Notification;
 namespace HardModePatch
 {
     // Real Life Overhaul updates through the Workshop on its own schedule, so viewers get each release the day it ships.
-    // Everything HMP does to or with RLO (factory diplomas, running costs, owner job pay, the hotel "no home" rule) runs
-    // only on an RLO build whose code was reviewed for it (Core/Targets). Any other build gets one log line and, when a
-    // save loads, one notice; those features stay off and RLO runs as its author published it. Such an RLO drops HMP's
-    // diploma records from a save the next time it saves, so they are copied to HMP's own save line first and given back
-    // when a reviewed RLO and HMP's courses are loaded again (Core/DiplomaHold).
+    // Everything HMP does to or with RLO (factory diplomas, running costs, owner job pay, the hotel "no home" rule, the
+    // calendar for Alcware Seasons) runs only on an RLO build whose code was reviewed for it (Core/Targets). Any other
+    // build gets one log line and, when a save loads, one notice; those features stay off and RLO runs as its author
+    // published it. Such an RLO drops HMP's diploma records from a save the next time it saves, so they are copied to
+    // HMP's own save line first and given back when a reviewed RLO and HMP's courses are loaded again (Core/DiplomaHold).
     public static class RloGate
     {
         static readonly Harmony harmony = new Harmony(HardModePatchMod.HarmonyId + ".rlogate");
@@ -23,6 +23,9 @@ namespace HardModePatch
 
         // An RLO assembly was seen and it isn't a reviewed build.
         public static bool Refused { get { lock (gate) return seen != null && !accepted; } }
+
+        // A reviewed RLO build is loaded.
+        public static bool Accepted { get { lock (gate) return accepted; } }
 
         public static MethodBase ResolveHook()
         {
@@ -65,12 +68,12 @@ namespace HardModePatch
                 if (accepted)
                 {
                     Message = null;
-                    Log.Info(described + ": a reviewed version; factory diplomas, running costs, owner job pay and the hotel rule can run.");
+                    Log.Info(described + ": a reviewed version; factory diplomas, running costs, owner job pay, the hotel rule and the calendar for Alcware Seasons can run.");
                 }
                 else
                 {
-                    Message = described + " is a version HART. Mod Pack Patch hasn't reviewed. Factory diplomas, running costs, owner job pay"
-                        + " and the hotel 'no home' rule are off until HART. Mod Pack Patch is updated; RLO runs as its author published it."
+                    Message = described + " is a version HART. Mod Pack Patch hasn't reviewed. Factory diplomas, running costs, owner job pay,"
+                        + " the hotel 'no home' rule and the calendar for Alcware Seasons are off until HART. Mod Pack Patch is updated; RLO runs as its author published it."
                         + " A save's factory diploma records are kept for that update.";
                     Log.Warn(Message);
                 }
@@ -152,7 +155,8 @@ namespace HardModePatch
         static bool RloRulesOn()
         {
             return Rules.FactoryDiplomas.Enabled || Rules.EquipmentUtilities.Enabled || Rules.OfficeIt.Enabled
-                || Rules.OwnerJobFullPay.Enabled || Rules.HappinessRebalance.Enabled;
+                || Rules.OwnerJobFullPay.Enabled || Rules.HappinessRebalance.Enabled
+                || (AlcwareSeasonsPatch.Applied && Rules.SeasonsFollowRlo.Enabled);
         }
 
         static void Notice()

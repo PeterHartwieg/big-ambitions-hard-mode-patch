@@ -75,9 +75,9 @@ Peter, 22 October 2026: the pack dropped Economy Expansion for RLO; bring back t
 - **Checks:** 133 core tests (20 new); `tools/CostCheck` 21 checks against released RLO 0.45.0 (`2f360a365cf7915f`), with Harmony applied to RLO's own methods. Scenario 38, factory 57 and hook checks unchanged. Not yet seen in the game.
 - **To watch in a test save:** the first month's bill in RLO's Utilities app for a food shop and an office, a 24-hour business, a factory, and the BizMan closed reason for a law firm without a connection. Calibrate `SeatMonthCents` and the table against real income if the pressure is too light or heavy.
 
-## Planned, not in 0.5.0: Alcware Seasons follows RLO's calendar
+## Alcware Seasons follows RLO's calendar, implemented 23 December 2026 (unreleased; awaiting playtest)
 
-Peter's decision, 17 October: keep both seasonal mods in the HART pack and make Alcware Seasons follow RLO's calendar. Not written yet.
+Peter's decision, 17 October: keep both seasonal mods in the HART pack and make Alcware Seasons follow RLO's calendar. Written in `src/AlcwareSeasonsPatch.cs` and `Core/SeasonCalendar.cs`.
 
 **Why.** The two mods do different jobs. Alcware Seasons draws the season (snow, settled snow, leaves, summer storms, warm outfits, the badge under the date) and changes demand for 27 products through `Item.productSalesRatio`, which reaches rival estimates too. RLO's seasons draw nothing. They drive its heat waves, cold snaps and ice, wholesale supply shocks, travel, property, online sales and summer jobs. Their calendars disagree. In a 60-day year:
 
@@ -93,18 +93,17 @@ Only 16 of 60 days agree. Without the patch, Day 1 is spring in the picture and 
 
 **Who leads.** RLO. Its calendar scales with the save's year length (`daysPerYear`, 60 to 365) and many RLO systems read it. Alcware's calendar counts fixed-length seasons from Day 1 and has no option to shift them.
 
-**Hook.** Prefix `AlcwareSeasons.SeasonState.Phase(int day)` and return RLO's phase in Alcware's season order (Spring 0, Summer 1, Autumn 2, Winter 3): the season index plus the fraction of that season gone. `CurrentSeason` and `DayOfSeason` derive from `Phase`, so every caller follows: demand (`SeasonController` :1470), snow (:1552), leaves (:594), storms (:1842), surface weather (:2021), clothing (:366) and the badge (:492–504). Line numbers are from the decompile of the installed DLL, hash prefix `d56a88d2c5aff831`, the reviewed version.
+**Hook.** Prefix `AlcwareSeasons.SeasonState.Phase(int day)` returns RLO's phase in Alcware's season order (Spring 0, Summer 1, Autumn 2, Winter 3): the season index plus the fraction of that season gone. `CurrentSeason` and `DayOfSeason` derive from `Phase`, so every caller follows: demand, snow, leaves, storms, surface weather, clothing and the badge. Reviewed on the DLL with hash prefix `d56a88d2c5aff831`. Body contracts cover `Phase`, both readers and `SeasonController.OnClock`.
 
-**Reading RLO without patching it.** At startup, resolve `RealLifeOverhaul.CalendarRules.Season(int day, int year)` by name with `AccessTools`. It is game-free. Per year length, scan the year once with it and cache each season's first day and length, including winter wrapping over the year's end. That follows RLO's own thresholds through its updates without copying them. No RLO method is patched. If RLO or the method is missing, or the signature has changed, skip this patch, log it and leave Alcware's own calendar.
+**Reading RLO without patching it.** `RealLifeOverhaul.CalendarRules.Year(int)` and `Season(int day, int year)` are bound by name when RLO's assembly loads, in either load order. The year is read once per year length into a table, winter wrapping over the year's end. It must be four unbroken seasons in order, else Alcware keeps its own calendar. RLO's thresholds aren't copied. The 17 October design let this run on any RLO with the same signatures; the 22 October review gate came later, so it runs only on a reviewed RLO hash like every other RLO feature.
 
-**Season length option.** The badge reads `[day/DaysPerSeason]`, and `DayOfSeason` scales by that field. RLO's seasons are about a quarter year each: exactly 15 days each in a 60-day year, up to a day off at other lengths. When the save's Seasons length differs from the RLO season it is in, log a warning and show it on the options page: "Set Seasons' length to N days". Don't write Alcware's setting. Changing it re-anchors its calendar and marks the save changed.
+**Season length option.** The badge reads `[day/DaysPerSeason]`, and `DayOfSeason` scales by that field, so it counts cleanly only at the season's own length: 15 in a 60-day year, about a quarter of any other. Alcware's setting isn't written, because changing it re-anchors its calendar and marks the save changed. The options page always shows the advice (a quarter of the year), since rebuilding the page during a game reruns every mod's callbacks; `Player.log` names the exact value when the save's differs.
 
-**Option.** `seasons_follow_rlo`, on by default, on the Mod Options page. Off restores Alcware's calendar at once, because nothing is saved.
+**Option.** `seasons_follow_rlo`, on by default. Off restores Alcware's calendar at once, because nothing is saved. Alcware applies demand once a day, so a switch clears its `lastDay` and its next clock tick applies demand again. Like the other compatibility rules it isn't in the series preset.
 
-**Checks.**
-- Core rule and tests: the mapping from a season function to Alcware's phase for 8, 60, 61, 120 and 365-day years. Cover winter's wrap, every season boundary, and a phase always in [0, 4).
-- Offline: add Seasons to the hook and fingerprint check. Extend `ScenarioCheck` (or a sibling tool) to load the selected RLO DLL, call its `CalendarRules.Season` and compare the cached table for every year length from 8 to 365.
-- In game, disposable save with both mods: Day 1 shows Winter on the badge and in RLO's weather line in `Player.log`. Skip to Day 12: Spring on both, snow gone, spring demand. Check the badge count and a save and reload.
+**Checks.** 23 new core tests (193 in all). `tools/SeasonsCheck` runs Alcware's own code against RLO's own rule: 17 checks with 0.49.0 and with 0.45.0 (16 of 60 days agree before, 60 of 60 after; every day of two years for every year length from 8 to 365) and 6 with an unreviewed RLO. These run outside the game.
+
+**In game.** Test rig, 24 December 2026, RLO 0.45.0, days 3 to 12 of a 60-day year, before and after the patch: badge, demand, snow, the option off and on within a day, save and reload, and the change to spring on day 12 all follow RLO. The `rig_test` session ran both flows on the Mac ([results, screenshots and logs](evidence/alcware-seasons-2026-12-24-mac/README.md)); the earlier Windows runs are [here](evidence/alcware-seasons-2026-12-24/README.md). Still to do: day 1 of a new game, the switch clicked on the Mods page, and RLO 0.49.0.
 
 **Unchanged.** The series goal stays 15 consecutive days at #1 on the leaderboard, an explicit number of days, not "one season".
 

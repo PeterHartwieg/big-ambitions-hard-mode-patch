@@ -19,7 +19,7 @@ Under Settings > Mods > HART. Mod Pack Patch > HART series settings:
 
 ## Real Life Overhaul versions
 
-Real Life Overhaul updates through the Workshop on its own schedule. Factory diplomas, running costs, owner job pay and the hotel rule run only on RLO versions this mod has reviewed: 0.45.0 and 0.49.0. On any other version they switch off until this mod is updated, with one line in `Player.log` and, if you use one of them, one notice when a save loads; RLO itself runs as its author published it. Your save's factory diploma courses and results are kept meanwhile and come back with the update; a course under way carries on where it stood, at most six days later than the time it was paused. [How the check works and the 0.49.0 review](docs/rlo-compatibility.md).
+Real Life Overhaul updates through the Workshop on its own schedule. Factory diplomas, running costs, owner job pay, the hotel rule and the calendar for Alcware Seasons run only on RLO versions this mod has reviewed: 0.45.0 and 0.49.0. On any other version they switch off until this mod is updated, with one line in `Player.log` and, if you use one of them, one notice when a save loads; RLO itself runs as its author published it. Your save's factory diploma courses and results are kept meanwhile and come back with the update; a course under way carries on where it stood, at most six days later than the time it was paused. [How the check works and the 0.49.0 review](docs/rlo-compatibility.md).
 
 ## Hyperreal map-return workaround (awaiting playtest)
 
@@ -28,6 +28,16 @@ Real Life Overhaul updates through the Workshop on its own schedule. Factory dip
 This addresses the leading hypothesis for Peter's 19 October report of darkness after leaving the map. The supplied log cannot identify the black frame, so symptom resolution is **unverified**. The historical lamp cache did not change exposure or drop disabled lamps. See [the diagnosis and test procedure](docs/hyperreal-map-return.md) for ranked evidence and remaining alternatives.
 
 The workaround retains its exact reviewed Hyperreal/game/Unity/HDRP binary requirements. Unknown binaries leave Hyperreal unpatched. `Player.log` records `Hyperreal map return: reset exposure history...` once when it acts. Loading another save restores the map-close subscription; scene changes, game-event initialization, Hyperreal reset and option changes cancel pending returns.
+
+## Alcware Seasons on Real Life Overhaul's calendar (not in 0.5.0)
+
+[Alcware - Seasons](https://steamcommunity.com/sharedfiles/filedetails/?id=3803289067) draws the season and shifts demand for 27 products. Real Life Overhaul has seasons too, which drive its weather, utility use, travel and summer jobs. Alcware starts in spring on day 1, RLO in midwinter, so in a 60-day year they agree on 16 days: day 1 is spring in the picture and winter in RLO's weather.
+
+With **Seasons follow Real Life Overhaul's calendar** on (`seasons_follow_rlo`, on by default), Alcware's season is RLO's on every day, for any year length: snow, leaves, storms, puddles, clothing, the badge under the date and demand. Day 1 is then day 5 of winter and spring starts on day 12. Demand changes with it, so a save you already play may jump to another season. Switch the option off and Alcware's own calendar is back at once; nothing is written to its save data.
+
+- It needs a [reviewed RLO version](#real-life-overhaul-versions). With another one, or without RLO, Alcware keeps its own calendar and the options page says so.
+- Alcware's "Days per season" now only scales the day count on its badge. Set it to a quarter of your year (15, its default, in a 60-day year). With another value the count skips or repeats days, and `Player.log` names the value to set. This mod doesn't change it.
+- Checked in the test rig with RLO 0.45.0, winter into spring in a 60-day year ([Mac results](docs/evidence/alcware-seasons-2026-12-24-mac/README.md), [Windows results](docs/evidence/alcware-seasons-2026-12-24/README.md)). RLO 0.49.0 and other year lengths were checked offline only.
 
 ## Optional rent rebalance (outside the HART preset)
 
@@ -76,6 +86,7 @@ A saved completion marker prevents resetting cash or recreating the debt after r
 | | The mod's higher car prices stay in Hardcore saves and go back to normal when you load any other save in the same session. (Its boat prices never take effect on game build 3682: boats aren't the kind of game object it edits.) | Hardcore vehicle prices only in Hardcore saves |
 | [Meaningful Ambience](https://steamcommunity.com/sharedfiles/filedetails/?id=3810641423) | Decor adds a share of the customers the game sends (up to the preset, for example 10%), instead of a share of the building's capacity every open hour. Low customer promotion, marketing and quiet hours now carry through. | Decor adds a share of the customers the game sends |
 | [Bakery](https://steamcommunity.com/sharedfiles/filedetails/?id=3810927743) | Prices at vanilla bakery margins: bread $3.00 wholesale / $7.50 market, bun $2.00 / $5.00, chocolate cookie $1.50 / $3.80, latte $1.10 / $4.50, americano $0.90 / $3.90. Businesses that already set their own selling prices keep them. | Vanilla bakery margins (needs a restart) |
+| [Alcware - Seasons](https://steamcommunity.com/sharedfiles/filedetails/?id=3803289067) | Its seasons are Real Life Overhaul's, day for day (not in 0.5.0). | Seasons follow Real Life Overhaul's calendar |
 | [Internet Cafe](https://steamcommunity.com/sharedfiles/filedetails/?id=3796860957) | While you're away, a cafe serves at most two customers per station per hour, matching its 30-minute sessions. A station is a PC with its own chair on the same desk or table, the way the cafe seats customers when you're there. | At most two customers per PC per hour |
 | [Vending Machines](https://steamcommunity.com/sharedfiles/filedetails/?id=3812054455) | While you place a machine in a rival's building, only vending items can be picked up, a sign's "change text" does nothing, and the Interior Designer doesn't open. The rival's furniture stays locked. | Rival furniture stays locked while placing a machine |
 | [Empire Bank](https://steamcommunity.com/sharedfiles/filedetails/?id=3781110629) | Interest withdrawals are taxed at your save's tax rate when you take them out. | Tax withdrawals |
@@ -99,10 +110,6 @@ Each patched mod updates on its own schedule, and this patch can't control that.
 
 The state of each mod shows on the options page and in `Player.log` on lines starting `[HART. Mode Patch]`.
 
-## Planned, not written
-
-- **Alcware Seasons follows RLO's calendar** (Peter, 17 October): Alcware's season picture and demand would follow RLO's seasons. The design is in [docs/plan.md](docs/plan.md).
-
 ## Install
 
 Subscribe on the Workshop (not published yet; it is part of the HART. Mod Pack), or unzip `build/HardModePatch-0.5.0.zip` into `%USERPROFILE%\AppData\LocalLow\Hovgaard Games\Big Ambitions\ModsLocal`.
@@ -125,6 +132,7 @@ dotnet run --project tools/CompatibilityCheck -- build/game-dlls build/HardModeP
 dotnet run --project tools/FactoryCheck -- build/game-dlls build/HardModePatch/HardModePatch.dll <RealLifeOverhaul.dll>
 dotnet run --project tools/CostCheck -- build/game-dlls build/HardModePatch/HardModePatch.dll <RealLifeOverhaul.dll>
 dotnet run --project tools/RloGateCheck -- build/game-dlls build/HardModePatch/HardModePatch.dll <unreviewed RealLifeOverhaul.dll>
+dotnet run --project tools/SeasonsCheck -- build/game-dlls build/HardModePatch/HardModePatch.dll <AlcwareSeasons.dll> <RealLifeOverhaul.dll>
 dotnet run --project tools/SettingsCheck -- build/game-dlls build/HardModePatch/HardModePatch.dll <RealLifeOverhaul.dll> <DynamicRivals.dll> <HARTRivalBalance.dll> tools/export-series-settings.ps1
 ```
 
@@ -137,6 +145,8 @@ dotnet run --project tools/SettingsCheck -- build/game-dlls build/HardModePatch/
 `FactoryCheck` exercises the advanced factory diplomas against released RLO 0.45.0 or 0.49.0: native course definitions, study/save logic, purchase refusals, fail-safe states and held records given back, without Unity or a live save.
 
 `RloGateCheck` takes an RLO DLL whose hash isn't reviewed (a release with one byte appended works) and checks that every RLO feature stays off, the refusal is one message and one notice, and a save's diploma records are held.
+
+`SeasonsCheck` runs Alcware's own season code against RLO's own calendar before and after the patch, for every year length from 8 to 365 days. Given an unreviewed RLO it checks that Alcware keeps its calendar.
 
 `SettingsCheck` checks that every option ID the series button writes is in its mod's DLL, runs the button's lookup on the real options pages of Dynamic Rivals, Rival Balance and this mod, and resolves the custom game prefill against the game's screen. RLO's options page needs Unity to build, so RLO's lookup isn't exercised offline.
 

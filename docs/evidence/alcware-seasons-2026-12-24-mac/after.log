@@ -1,0 +1,84 @@
+    85  AssetService.LoadBundle failed for Bakery/AssetBundles/bakeryxx.unity3d. System.IO.FileNotFoundException: AssetBundle file not found [paths redacted]
+   304  [HART. Mode Patch] Rules: series_prefill_custom_game=on, scenario_indebted_start=on, rent_rebalance=on, happiness_rebalance=on, owner_job_full_pay=on, equipment_utilities=off, office_it=off, utility_closure_reasons=on, factory_diplomas=on, hardcore_keep_difficulty=on, hardcore_no_funds=on, hardcore_vehicle_prices_per_save=on, ambience_scales_with_demand=on, bakery_vanilla_margins=on, hyperreal_map_return_fix=on, seasons_follow_rlo=on, cafe_pc_capacity=on, vending_protect_rival_furniture=on, bank_tax_withdrawals=on, bank_no_emergency_borrowing=on, bank_honest_credit_scores=on, bank_product_limits=on, bank_no_remote_requests=on.
+   305  [HART. Mode Patch] Real Life Overhaul 0.45.0 (2f360a365cf7915f): a reviewed version; factory diplomas, running costs, owner job pay, the hotel rule and the calendar for Alcware Seasons can run.
+   306  [HART. Mode Patch] Owner job pay: RLO's OwnerFactor patched; rule on (jobs pay in full).
+   307  [HART. Mode Patch] Running costs: RLO's utilities patched; equipment off, office IT off.
+   308  [HART. Mode Patch] Utility closure reasons: this presentation adapter is reviewed for RLO 0.49.0 only.
+   309  [HART. Mode Patch] Alcware Seasons: RLO's calendar found; rule on (its seasons follow RLO's).
+   310  [HART. Mode Patch] Alcware - Seasons (d56a88d2c5aff831): verified version, patched.
+   311  [HART. Mode Patch] Bakery (6d68edab0f5600f5): verified version, patched.
+   312  [HART. Mode Patch] Internet Cafe (4fc4ea9bdc455d86): verified version, patched.
+   313  [HART. Mode Patch] Hyperreal: unreviewed or unreadable game/mod/HDRP binary; map-return workaround inactive.
+   314  [HART. Mode Patch] Hyperreal (7d1bd589947558e2): 1 of 5 hooked methods are missing or changed (hook 0). Left unpatched; it runs as its author published it.
+   315  [HART. Mode Patch] Factory diplomas: three school diplomas registered before careers start (ids 18, 19, 34); machine gate is opt-in.
+   316  [HART. Mode Patch] Real Life Overhaul (2f360a365cf7915f): verified version, patched.
+   317  [HART. Mode Patch] Version 0.5.0 active, Harmony 2.4.2.0. Mods not loaded yet are patched when they load.
+   339  [AgentRigOps] staged_mod name=AlcwareSeasons version=absent informational=absent sha256=d56a88d2c5aff831e03bdbe9661d86434a16db12edaadf9c351f044ac637077d
+   350  [AgentRigOps] staged_mod name=HardModePatch version=absent informational=0.5.0 sha256=2b201b0560f6c947520720bf15ed0e9e9698b74a3642cb08ded6415d9bc64062
+   353  [AgentRigOps] staged_mod name=RealLifeOverhaul version=0.45.0.0 informational=0.45.0+b12d3581860ce380397223a2790fcce8b72b3482 sha256=2f360a365cf7915f012cd62f4fd06214ef5cdaa0498331e05a7c831a3c20ab32
+   356  [AgentRigOps] staged_mod name=SeasonsProbe version=absent informational=absent sha256=48bdbac913802ba2b1e303f89e4fac035ed21dc002446c236c8494e340e270ff
+   454  [Mod:FoodTrucks] Test bridge: loading 'FT [disposable save alias]' (FT Playtest, day 3).
+   455  [HART. Mode Patch] Happiness rebalance: 38 of the game's modifiers set.
+   511  [HART. Mode Patch] Alcware Seasons: following RLO's 60-day year (Spring 15, Summer 15, Autumn 15, Winter 15 days).
+   612  [SeasonsProbe] option seasons_follow_rlo is registered, default on
+   613  [SeasonsProbe] day 3 06:00 badge "none yet", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+   625  [SeasonsProbe] day 3 06:00 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+   680  [Mod:FoodTrucks] Test bridge: load 'FT [disposable save alias]' done: day 3, the mod's save data attached.
+   681  AssetService.LoadBundle failed for PolyModsHyperreal/AssetBundles/hyperreal.unity3d. System.IO.FileNotFoundException: AssetBundle file not found [paths redacted]
+   881  [SeasonsProbe] day 3 06:00 badge "Winter [7/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+   888  [Mod:RealLifeOverhaul] City events: state loaded; day 3 of a 60-day year (Winter), today: Market 10:00 to 16:00.
+   890  [Mod:RealLifeOverhaul] Weather: Storm, None, Winter: accidents x1.90, crime x0.70, sight x0.70, street life x0.00, grip x0.72, traffic speed x0.80.
+   951  [SeasonsProbe] day 3 06:20 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+   953  [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  1064  [SeasonsProbe] day 4 00:04 badge "Winter [7/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1073  [SeasonsProbe] day 4 00:14 badge "Winter [8/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1157  [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+  1159  [SeasonsProbe] day 4 07:15 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1162  [Mod:RealLifeOverhaul] Weather: Rain, None, Winter: accidents x1.50, crime x0.85, sight x0.85, street life x0.60, grip x0.82, traffic speed x0.88.
+  1181  [SeasonsProbe] switching seasons_follow_rlo off
+  1182  [HART. Mode Patch] seasons_follow_rlo turned off.
+  1183  [SeasonsProbe] day 4 10:14 badge "Spring [4/15]", RLO Winter, snowing False, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1201  [SeasonsProbe] switching seasons_follow_rlo on
+  1202  [HART. Mode Patch] seasons_follow_rlo turned on.
+  1203  [SeasonsProbe] day 4 12:12 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1280  [SeasonsProbe] day 5 00:04 badge "Winter [8/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1285  [SeasonsProbe] day 5 00:14 badge "Winter [9/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1355  [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+  1358  [SeasonsProbe] day 5 05:21 badge "Winter [9/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1362  [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  1567  [SeasonsProbe] day 6 00:02 badge "Winter [9/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1574  [SeasonsProbe] day 6 00:12 badge "Winter [10/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1719  [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+  1740  [SeasonsProbe] day 7 00:03 badge "Winter [10/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1747  [SeasonsProbe] day 7 00:13 badge "Winter [11/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1748  [Mod:RealLifeOverhaul] Weather: Storm, None, Winter: accidents x1.90, crime x0.70, sight x0.70, street life x0.00, grip x0.72, traffic speed x0.80.
+  1769  [SeasonsProbe] day 7 05:09 badge "Winter [11/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1775  [Mod:RealLifeOverhaul] Weather: Mist, None, Winter: accidents x1.30, crime x1.00, sight x0.60, street life x1.00, grip x0.95, traffic speed x0.92.
+  1777  [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  1894  [SeasonsProbe] day 8 00:01 badge "Winter [11/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  1904  [SeasonsProbe] day 8 00:11 badge "Winter [12/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2069  [SeasonsProbe] day 9 00:02 badge "Winter [12/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2074  [SeasonsProbe] day 9 00:12 badge "Winter [13/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2266  [SeasonsProbe] day 10 00:01 badge "Winter [13/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2272  [SeasonsProbe] day 10 00:09 badge "Winter [14/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2373  [Mod:RealLifeOverhaul] Weather: Rain, None, Winter: accidents x1.50, crime x0.85, sight x0.85, street life x0.60, grip x0.82, traffic speed x0.88.
+  2376  [SeasonsProbe] day 10 18:23 badge "Winter [14/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2417  [SeasonsProbe] day 11 00:04 badge "Winter [14/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2423  [SeasonsProbe] day 11 00:13 badge "Winter [15/15]", RLO Winter, snowing True, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2580  [SeasonsProbe] day 11 10:42 badge "Winter [15/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2584  [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  2601  [redacted local details]
+  2606  [Mod:FoodTrucks] Test bridge: saved 'FT [disposable save alias]', 5578932 bytes.
+  2607  [Mod:FoodTrucks] Test bridge: to the main menu, to load 'FT [disposable save alias]'.
+  2632  [Mod:FoodTrucks] Test bridge: at the main menu; loading 'FT [disposable save alias]' once its loading screen has gone.
+  2633  [Mod:FoodTrucks] Test bridge: loading 'FT [disposable save alias]' (FT Playtest, day 11).
+  2634  [HART. Mode Patch] Happiness rebalance: 38 of the game's modifiers set.
+  2740  [SeasonsProbe] day 11 12:00 badge "none yet", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2747  [SeasonsProbe] day 11 12:00 badge "Winter [15/15]", RLO Winter, snowing False, demand cupofcoffee 0.990 (own 0.900), icecream 0.280 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  2797  [Mod:FoodTrucks] Test bridge: load 'FT [disposable save alias]' done: day 11, the mod's save data attached.
+  2815  [Mod:RealLifeOverhaul] City events: state loaded; day 11 of a 60-day year (Winter), today: nothing on.
+  2816  [Mod:RealLifeOverhaul] Weather: Dry, None, Winter: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  3081  [SeasonsProbe] day 12 00:04 badge "Winter [15/15]", RLO Spring, snowing False, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  3086  [SeasonsProbe] day 12 00:11 badge "Spring [1/15]", RLO Spring, snowing False, demand cupofcoffee 0.900 (own 0.900), icecream 0.350 (own 0.350), saved ACS5|15|1|1|1|0|1|1|1|1|1|1|1|1
+  3095  [Mod:RealLifeOverhaul] Weather: Dry, None, Spring: accidents x1.00, crime x1.00, sight x1.00, street life x1.00, grip x1.00, traffic speed x1.00.
+  3217  [Mod:FoodTrucks] Test bridge: quitting the game.

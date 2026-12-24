@@ -17,8 +17,8 @@ The prefixes are in `Core/Targets.cs`. A new build needs a review and a new pref
 
 `src/RloGate.cs` hashes the RLO assembly once when it loads. For a build that isn't in the list:
 
-- One `Player.log` warning, for example: `[HART. Mode Patch] Real Life Overhaul 0.50.0 (1234abcd5678ef90) is a version HART. Mode Patch hasn't reviewed. Factory diplomas, running costs, owner job pay and the hotel 'no home' rule are off until HART. Mode Patch is updated; RLO runs as its author published it. A save's factory diploma records are kept for that update.`
-- No Harmony patch on RLO or on the game's machine purchase methods, and HMP's three courses are not added to RLO's catalogue. Machine sales are unrestricted, RLO's own utility bills and owner pay cut apply, and "no home" keeps the game's value. Rent, happiness, the indebted start and the other target patches are unaffected.
+- One `Player.log` warning, for example: `[HART. Mode Patch] Real Life Overhaul 0.50.0 (1234abcd5678ef90) is a version HART. Mode Patch hasn't reviewed. Factory diplomas, running costs, owner job pay, the hotel 'no home' rule and the calendar for Alcware Seasons are off until HART. Mode Patch is updated; RLO runs as its author published it. A save's factory diploma records are kept for that update.`
+- No Harmony patch on RLO or on the game's machine purchase methods, and HMP's three courses are not added to RLO's catalogue. Machine sales are unrestricted, RLO's own utility bills and owner pay cut apply, and "no home" keeps the game's value. Alcware Seasons keeps its own calendar. Rent, happiness, the indebted start and the other target patches are unaffected.
 - The options page shows Real Life Overhaul as "Not patched: this version hasn't been reviewed yet", and the running costs and owner job pay sections show their "unavailable" line.
 - One in-game notice per session when a save's city has loaded (`hardmode_rlo_unreviewed`), if one of those rules is switched on or the save has diploma records to keep. A player who uses none of them sees only the log line.
 
@@ -56,6 +56,7 @@ Every RLO member HMP touches, and what changed:
 | | `UtilitiesDirector.NeedsNet` and the nightly billing loop | Moved to the partial file `UtilitiesDirector.Internet.cs`; same body, same single read of `Needs`. The loop still calls `UtilitiesRules.AddDay` once per place and service a day and `InternetRules.AddDay` once per connection. |
 | Owner job pay | `CareerCatalogue.OwnerFactor(int)` | No change. |
 | Happiness | `TravelState.HasRoom` | No change. |
+| Alcware Seasons | `CalendarRules.Year(int)`, `Season(int, int)`; read, not patched | No change to either body; 0.49.0 adds month helpers beside them. Reviewed 23 December 2026. |
 | Indebted start | none patched; RLO's loan tracking is read by `ScenarioCheck` | Finance apps changed only their text box call. |
 
 Offline checks against the 0.49.0 DLL, all passing: HookCheck 10/10 RLO members and both purchase contracts, ScenarioCheck 38, FactoryCheck 76 (the hold settled through RLO's own reader, writer and study rules: classes counted missed and exam days left after holds of 1 to 56 days, records RLO never rewrote, a full results list with two same-day attempts waiting, a new HMP enrolment while they wait under a reviewed and an unreviewed RLO, then all given back), CostCheck 21. RloGateCheck 17 against the same DLL with one byte appended, so every shape matches and only the review is missing. None of this ran in the game.
