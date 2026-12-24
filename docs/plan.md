@@ -103,7 +103,7 @@ Only 16 of 60 days agree. Without the patch, Day 1 is spring in the picture and 
 
 **Checks.** 23 new core tests (193 in all). `tools/SeasonsCheck` runs Alcware's own code against RLO's own rule: 17 checks with 0.49.0 and with 0.45.0 (16 of 60 days agree before, 60 of 60 after; every day of two years for every year length from 8 to 365) and 6 with an unreviewed RLO. These run outside the game.
 
-**In game.** Test rig, 24 December 2026, RLO 0.45.0, days 3 to 12 of a 60-day year, before and after the patch: badge, demand, snow, the option off and on within a day, save and reload, and the change to spring on day 12 all follow RLO. [Results, screenshots and logs](evidence/alcware-seasons-2026-12-24/README.md). Still to do: day 1 of a new game, the switch clicked on the Mods page, and RLO 0.49.0.
+**In game.** Test rig, 24 December 2026, RLO 0.45.0, days 3 to 12 of a 60-day year, before and after the patch: badge, demand, snow, the option off and on within a day, save and reload, and the change to spring on day 12 all follow RLO. The `rig_test` session ran both flows on the Mac ([results, screenshots and logs](evidence/alcware-seasons-2026-12-24-mac/README.md)); the earlier Windows runs are [here](evidence/alcware-seasons-2026-12-24/README.md). Still to do: day 1 of a new game, the switch clicked on the Mods page, and RLO 0.49.0.
 
 **Unchanged.** The series goal stays 15 consecutive days at #1 on the leaderboard, an explicit number of days, not "one season".
 

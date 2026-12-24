@@ -2,6 +2,8 @@
 
 Before: the season and demand contradict RLO's winter. After: they match it, day for day, through the change to spring.
 
+**Who ran it.** The agent thread that implemented the change, not a `rig_test` session. A separate `rig_test` session repeated both flows on the Mac: [results](../alcware-seasons-2026-12-24-mac/README.md).
+
 **Setup.** Windows agent rig (`agent1`), a disposable copy of the rig save `FT ft-f9 v1`, 60-day year, starting on day 3. RLO 0.45.0 (`2f360a365cf7915f`), Alcware - Seasons `d56a88d2c5aff831`. The two runs use the same steps and mods except for `HardModePatch.dll`:
 
 | Run | Source | SHA-256 |

@@ -37,7 +37,7 @@ With **Seasons follow Real Life Overhaul's calendar** on (`seasons_follow_rlo`, 
 
 - It needs a [reviewed RLO version](#real-life-overhaul-versions). With another one, or without RLO, Alcware keeps its own calendar and the options page says so.
 - Alcware's "Days per season" now only scales the day count on its badge. Set it to a quarter of your year (15, its default, in a 60-day year). With another value the count skips or repeats days, and `Player.log` names the value to set. This mod doesn't change it.
-- Checked in the test rig with RLO 0.45.0, winter into spring in a 60-day year ([results](docs/evidence/alcware-seasons-2026-12-24/README.md)). RLO 0.49.0 and other year lengths were checked offline only.
+- Checked in the test rig with RLO 0.45.0, winter into spring in a 60-day year ([Mac results](docs/evidence/alcware-seasons-2026-12-24-mac/README.md), [Windows results](docs/evidence/alcware-seasons-2026-12-24/README.md)). RLO 0.49.0 and other year lengths were checked offline only.
 
 ## Optional rent rebalance (outside the HART preset)
 
