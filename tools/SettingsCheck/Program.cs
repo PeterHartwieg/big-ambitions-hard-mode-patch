@@ -84,6 +84,33 @@ var frequency = drOptions.Cast<object>().First(o => (string)o.GetType().GetPrope
 Check(choices[0] == "7" && choices[1] == "8" && ((string[])occupancy.GetType().GetProperty("ChoiceKeys")!.GetValue(occupancy)!)[0] == "Vanilla"
     && ((string[])frequency.GetType().GetProperty("ChoiceKeys")!.GetValue(frequency)!)[2] == "Balanced", "Dynamic Rivals' choice lists: index 0 is 7, 1 is 8, occupancy 0 Vanilla, frequency 2 Balanced");
 
+// 2b. Apply, compare and put back on those real pages, against an in-memory store instead of PlayerPrefs.
+var page = entries["3830000000"]!;
+var buttons = ((IEnumerable)page.GetType().GetProperty("Options")!.GetValue(page)!).Cast<object>().Count(o => o.GetType().Name == "ButtonOption");
+Check(buttons == 3, "HMP's page has the apply, put back and compare buttons");
+var profile = P("Core.SeriesProfile");
+var store = DispatchProxy.Create(P("Core.ISettingsStore"), typeof(MemoryStore));
+var values = ((MemoryStore)store).Values;
+var log = DispatchProxy.Create(P("Core.IProfileLog"), typeof(PrintLog));
+var live = P("SeriesSettingsButton").GetMethod("Registered", Any)!.Invoke(null, null)!;
+(int Changed, int Same, int Kept, int Skipped) Run(string method)
+{
+    object[] arguments = method == "Restore" ? new[] { live, store, log } : new[] { table, live, store, log };
+    var result = profile.GetMethod(method)!.Invoke(null, arguments)!;
+    return ((int)F(result, "Changed"), (int)F(result, "Same"), (int)F(result, "Kept"), ((ICollection)F(result, "Skipped")).Count);
+}
+int rlo = rows.Count(r => r.Owner == "RealLifeOverhaul"), here = rows.Count - rlo;
+const string Wholesale = "m:Dynamic Rivals:wholesale_rival_count", Preset = "m:C:/ModsLocal/HARTRivalBalance:rival_preset", Rent = "m:3830000000:rent_rebalance";
+values[Wholesale] = 3; values[Preset] = 2; values[Rent] = 1; values["m:someone:else"] = 9;
+var original = new Dictionary<string, object>(values);
+bool Same(Dictionary<string, object> a, Dictionary<string, object> b) => a.Count == b.Count && a.All(v => b.TryGetValue(v.Key, out var other) && Equals(other, v.Value));
+var differs = Run("Compare");
+Check(differs.Changed > 3 && differs.Changed + differs.Same == here && differs.Skipped == rlo && Same(original, values), "compare: " + differs.Changed + " of " + here + " options here differ, RLO's " + rlo + " are not found, nothing written");
+Run("Apply");
+Check((int)values[Wholesale] == 0 && (int)values[Preset] == 1 && (int)values[Rent] == 0 && Run("Compare").Same == here, "apply: every option registered here holds the series value");
+var back = Run("Restore");
+Check(back.Kept == 0 && back.Skipped == 0 && Same(original, values), "put back: the store is exactly as it was before the button, backup removed");
+
 // 3. Custom game prefill on the game's own screen type.
 var prefill = P("CustomGamePrefill");
 var hooks = (IList<MethodBase>)prefill.GetMethod("ResolveHooks")!.Invoke(null, null)!;
@@ -109,5 +136,29 @@ var script = File.ReadAllText(Path.GetFullPath(args[5]));
 var listed = System.Text.RegularExpressions.Regex.Matches(script, "@\\{ Owner = '([^']+)'; Id = '([^']+)'; Value = (\\d+) \\}")
     .Select(m => (m.Groups[1].Value, m.Groups[2].Value, int.Parse(m.Groups[3].Value))).ToList();
 Check(listed.SequenceEqual(rows.Select(r => (r.Owner, r.Id, r.Value))), "export-series-settings.ps1 lists the same " + rows.Count + " options and values as Core/SeriesSettings");
-Console.WriteLine($"ALL {checks} SETTINGS CHECKS PASSED (offline; RLO's live options page, the in-game button, PlayerPrefs and the custom game screen remain unverified)");
+Console.WriteLine($"ALL {checks} SETTINGS CHECKS PASSED (offline; RLO's live options page, the in-game buttons, PlayerPrefs and the custom game screen remain unverified)");
 return 0;
+
+// The patch's interfaces exist only in the loaded DLL, so they are implemented by proxy.
+public class MemoryStore : DispatchProxy
+{
+    public readonly Dictionary<string, object> Values = new();
+    protected override object Invoke(MethodInfo method, object[] args)
+    {
+        switch (method.Name)
+        {
+            case "Has": return Values.ContainsKey((string)args[0]);
+            case "GetInt": return (int)Values[(string)args[0]];
+            case "GetString": return Values.TryGetValue((string)args[0], out var text) ? text : "";
+            case "SetInt": case "SetString": Values[(string)args[0]] = args[1]; return null;
+            case "Delete": Values.Remove((string)args[0]); return null;
+            case "Save": return null;
+            default: throw new NotSupportedException(method.Name);
+        }
+    }
+}
+
+public class PrintLog : DispatchProxy
+{
+    protected override object Invoke(MethodInfo method, object[] args) { if (method.Name == "Error") Console.WriteLine("  " + method.Name + " " + args[0]); return null; }
+}

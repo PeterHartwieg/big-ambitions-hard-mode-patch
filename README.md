@@ -13,6 +13,8 @@ HART. Mod Pack Patch owns mod compatibility and the pack's intended mechanics: t
 Under Settings > Mods > HART. Mod Pack Patch > HART series settings:
 
 - **Apply HART series settings** (a button) sets the values the series plays with: this mod's rules on, HART. Thriving Rivals (formerly HART Rival Balance) on Normal, Dynamic Rivals at 7 wholesale and 8 import rivals, Vanilla occupancy and Balanced events, and Real Life Overhaul with its own camera and Flare off, fewer interruptions and notices, and its core systems on. It finds each option by the mod that registered it and the option's ID, writes it the way the game's Mods page does, and logs every change in `Player.log`. A mod or option it can't find is skipped and listed. It works at the main menu only; restart the game afterwards. It runs only when you press it, and it leaves every option it doesn't list alone.
+- **Put back my settings from before the series settings** (a button, not yet run in the game) undoes the one above: every option goes back to the value it had, or to its mod's default if nothing was stored. An option you changed yourself after applying stays as you set it. It works at the main menu only, and only for values applied by a version that has this button.
+- **Compare my settings with the series** (a button, not yet run in the game) shows how many of the series values you have and lists the differences in `Player.log`. It changes nothing.
 - **Prefill the custom game with the series settings** (on) opens New game > Custom with the series values: 60 days a year, $0 starting money, rival attacks 150%, age 18, tax 51%, salaries, public prices and bank interest 130%, customer promotion 50%, urgent fees 200%, export 10%, resale value 50%, every Disable and Unlock box off. Change any of them before you start, or switch the toggle off for the game's own presets.
 
 [The full list of values, their sources and what is left out](docs/series-settings.md). `tools/export-series-settings.ps1` dumps a Windows PC's current values to JSON, to compare a PC with the series profile.
@@ -138,7 +140,7 @@ dotnet run --project tools/SettingsCheck -- build/game-dlls build/HardModePatch/
 
 `RloGateCheck` takes an RLO DLL whose hash isn't reviewed (a release with one byte appended works) and checks that every RLO feature stays off, the refusal is one message and one notice, and a save's diploma records are held.
 
-`SettingsCheck` checks that every option ID the series button writes is in its mod's DLL, runs the button's lookup on the real options pages of Dynamic Rivals, Rival Balance and this mod, and resolves the custom game prefill against the game's screen. RLO's options page needs Unity to build, so RLO's lookup isn't exercised offline.
+`SettingsCheck` checks that every option ID the series button writes is in its mod's DLL, runs the button's lookup on the real options pages of Dynamic Rivals, Rival Balance and this mod, applies, compares and puts back the values there against an in-memory store, and resolves the custom game prefill against the game's screen. RLO's options page needs Unity to build, so RLO's lookup isn't exercised offline.
 
 `CostCheck` applies the running-cost patches to the selected RLO DLL's own billing methods and runs them on fixture accounts and registrations: hours, appliances, homes, office desks, outages and the connection list. It needs `UnityEngine.CoreModule.dll` in the game folder.
 

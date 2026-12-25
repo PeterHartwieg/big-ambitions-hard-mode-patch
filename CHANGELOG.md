@@ -1,5 +1,13 @@
 # HART. Mod Pack Patch changelog
 
+## Unreleased
+
+- New button: **Put back my settings from before the series settings**. **Apply HART series settings** now records what each option held before it changes it, and this button puts those values back, including for mods that aren't loaded. An option you changed yourself afterwards is left alone. Main menu only; restart the game afterwards. It can't undo a press made with 0.5.0, which kept no record.
+- New button: **Compare my settings with the series**. It counts how many of the 74 series values you have and lists the differences in `Player.log`. It changes nothing and also works in a game.
+- A series settings notice is no longer dropped because an earlier one is still on screen.
+
+Checked offline only: core tests and `SettingsCheck`. Not yet run in the game.
+
 ## 0.5.0 (22 October 2026), first Workshop release
 
 - BizMan now shows RLO utility closure reasons, including pending internet installation, instead of only “temporarily closed”. This default-on display option leaves closure and billing rules unchanged; unsupported or unknown reasons keep the original message.

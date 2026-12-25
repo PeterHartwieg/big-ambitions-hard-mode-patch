@@ -55,6 +55,8 @@ namespace HardModePatch
             var options = new ModOptions().AddHeader("hardmode_title");
             options.AddSplitter().AddHeader("hardmode_series_header");
             options.AddButton("hardmode_series_apply", SeriesSettingsButton.Apply);
+            options.AddButton("hardmode_series_restore", SeriesSettingsButton.Restore);
+            options.AddButton("hardmode_series_compare", SeriesSettingsButton.Compare);
             AddRule(options, Rules.SeriesPrefill);
             if (!CustomGamePrefill.Available) options.AddHeader("hardmode_series_prefill_unavailable");
             options.AddSplitter().AddHeader("hardmode_scenario_header");
