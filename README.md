@@ -4,7 +4,7 @@ The HART. Mod Pack's companion mod. Formerly HART. Mode Patch (until 23 October 
 
 A Big Ambitions mod for the HART. Group series pack: the series settings in one button, an optional indebted starting scenario, our own balance rules on Real Life Overhaul, and runtime patches that make other Workshop mods fit together. Every change has an option under Settings > Mods. The scenario and our own rules are off by default; with them off and no target mod installed, the only change is the custom game screen opening with the series values, and that has its own switch.
 
-**Status:** 0.5.0, the first Workshop release, paired with City Performance 0.5.0. The 23 October Mac integration checked the revised series settings, the indebted start, midnight and save/reload. Twelve native running-cost billing fixtures passed; monthly settlement, Utilities UI and Windows acceptance remain separate checks. See [CHANGELOG.md](CHANGELOG.md).
+**Status:** 0.6.0, paired with City Performance 0.5.0. Its new put-back and compare buttons have only offline checks and the author's own run in the game; an independent rig test is pending as a follow-up after 29 December 2026. For 0.5.0, the 23 October Mac integration checked the revised series settings, the indebted start, midnight and save/reload. Twelve native running-cost billing fixtures passed; monthly settlement, Utilities UI and Windows acceptance remain separate checks. See [CHANGELOG.md](CHANGELOG.md).
 
 HART. Mod Pack Patch owns mod compatibility and the pack's intended mechanics: the series settings, prices, the scenario, rent, happiness, running costs, factory diplomas and the Hyperreal map return. City Performance owns every performance change; Bakery's Help discovery and Hyperreal's lamp search moved there in 0.4.2 ([the handoff](docs/performance-ownership.md)).
 
@@ -13,8 +13,8 @@ HART. Mod Pack Patch owns mod compatibility and the pack's intended mechanics: t
 Under Settings > Mods > HART. Mod Pack Patch > HART series settings:
 
 - **Apply HART series settings** (a button) sets the values the series plays with: this mod's rules on, HART. Thriving Rivals (formerly HART Rival Balance) on Normal, Dynamic Rivals at 7 wholesale and 8 import rivals, Vanilla occupancy and Balanced events, and Real Life Overhaul with its own camera and Flare off, fewer interruptions and notices, and its core systems on. It finds each option by the mod that registered it and the option's ID, writes it the way the game's Mods page does, and logs every change in `Player.log`. A mod or option it can't find is skipped and listed. It works at the main menu only; restart the game afterwards. It runs only when you press it, and it leaves every option it doesn't list alone.
-- **Put back my settings from before the series settings** (a button, not yet run in the game) undoes the one above: every option goes back to the value it had, or to its mod's default if nothing was stored. An option you changed yourself after applying stays as you set it. It works at the main menu only, and only for values applied by a version that has this button.
-- **Compare my settings with the series** (a button, not yet run in the game) shows how many of the series values you have and lists the differences in `Player.log`. It changes nothing.
+- **Put back my settings from before the series settings** (a button, run in the game by its author only) undoes the one above: every option goes back to the value it had, or to its mod's default if nothing was stored. An option you changed yourself after applying stays as you set it. It works at the main menu only, and only for values applied by a version that has this button.
+- **Compare my settings with the series** (a button, run in the game by its author only) shows how many of the series values you have and lists the differences in `Player.log`. It changes nothing.
 - **Prefill the custom game with the series settings** (on) opens New game > Custom with the series values: 60 days a year, $0 starting money, rival attacks 150%, age 18, tax 51%, salaries, public prices and bank interest 130%, customer promotion 50%, urgent fees 200%, export 10%, resale value 50%, every Disable and Unlock box off. Change any of them before you start, or switch the toggle off for the game's own presets.
 
 [The full list of values, their sources and what is left out](docs/series-settings.md). `tools/export-series-settings.ps1` dumps a Windows PC's current values to JSON, to compare a PC with the series profile.
@@ -107,7 +107,7 @@ The state of each mod shows on the options page and in `Player.log` on lines sta
 
 ## Install
 
-Subscribe on the Workshop (not published yet; it is part of the HART. Mod Pack), or unzip `build/HardModePatch-0.5.0.zip` into `%USERPROFILE%\AppData\LocalLow\Hovgaard Games\Big Ambitions\ModsLocal`.
+Subscribe on the Workshop (not published yet; it is part of the HART. Mod Pack), or unzip `build/HardModePatch-0.6.0.zip` into `%USERPROFILE%\AppData\LocalLow\Hovgaard Games\Big Ambitions\ModsLocal`.
 
 Mods load for every save. Back up any save you care about before loading it with this or the mods it patches.
 
