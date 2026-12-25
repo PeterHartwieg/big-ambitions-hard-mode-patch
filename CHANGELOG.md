@@ -1,12 +1,12 @@
 # HART. Mod Pack Patch changelog
 
-## Unreleased
+## 0.6.0 (25 December 2026)
 
 - New button: **Put back my settings from before the series settings**. **Apply HART series settings** now records what each option held before it changes it, and this button puts those values back, including for mods that aren't loaded. An option you changed yourself afterwards is left alone. Main menu only; restart the game afterwards. It can't undo a press made with 0.5.0, which kept no record.
 - New button: **Compare my settings with the series**. It counts how many of the 74 series values you have and lists the differences in `Player.log`. It changes nothing and also works in a game.
 - A series settings notice is no longer dropped because an earlier one is still on screen.
 
-Checked offline only: core tests and `SettingsCheck`. Not yet run in the game.
+Peter approved shipping 0.6.0 on 25 December 2026 without independent in-game proof. So far there are only offline checks (core tests and `SettingsCheck`) and one in-game run by the change's own author, on the Mac test rig with Real Life Overhaul 0.45.0. The independent rig test is still pending, as a follow-up after 29 December 2026.
 
 ## 0.5.0 (22 October 2026), first Workshop release
 

@@ -4,7 +4,7 @@ Paste-ready fields for the game's Mod Creator (Main menu > Mods > Mod Creator). 
 
 ## Fields
 
-**Mod folder:** `HardModePatch`. The folder keeps the old name so installed settings and saves carry over. Unzip `build/HardModePatch-0.5.0.zip` into `ModsLocal` on the PC that uploads; the Mod Creator lists the folders in `ModsLocal`.
+**Mod folder:** `HardModePatch`. The folder keeps the old name so installed settings and saves carry over. Unzip `build/HardModePatch-0.6.0.zip` into `ModsLocal` on the PC that uploads; the Mod Creator lists the folders in `ModsLocal`.
 
 **Title:** `HART. Mod Pack Patch`
 
@@ -14,7 +14,7 @@ Called HART. Mode Patch until 23 October 2026. The name now says what the mod is
 
 **Target build:** `3682`, the game build the hooks were read against (decompile of 22 September 2026; the managed DLLs used for the offline checks are Steam build 25482473).
 
-**Version:** `0.5.0`. Package: `build/HardModePatch/`; archive: `build/HardModePatch-0.5.0.zip`, SHA-256 in `build/HardModePatch-0.5.0.zip.sha256`; file hashes: `build/HardModePatch.sha256`. `tools/package.sh` rebuilds all three.
+**Version:** `0.6.0`. Package: `build/HardModePatch/`; archive: `build/HardModePatch-0.6.0.zip`, SHA-256 in `build/HardModePatch-0.6.0.zip.sha256`; file hashes: `build/HardModePatch.sha256`. `tools/package.sh` rebuilds all three.
 
 **Thumbnail:** `workshop/preview.png`, the only image in the package root. Approved artwork; the build script copies it automatically. Gallery cards stay outside the runtime package.
 
@@ -78,7 +78,20 @@ Post bugs in this item's Workshop comments or discussions, one post per problem.
 The mod is free and stays free. If you'd like to say thanks, you can [url=https://www.paypal.com/donate/?hosted_button_id=Q8KVURCRBFLQN]support my Big Ambitions projects via PayPal[/url].
 ```
 
-**Change note** (first upload):
+**Change note** (0.6.0):
+
+```
+[b]HART. Mod Pack Patch 0.6.0[/b]
+
+[list]
+[*]New button: Put back my settings from before the series settings. It undoes Apply HART series settings, including for mods that aren't loaded. Options you changed yourself afterwards are left alone. Main menu only; restart the game afterwards. It can't undo a press made with 0.5.0, which kept no record.
+[*]New button: Compare my settings with the series. It counts how many of the 74 series values you have and lists the differences in Player.log. It changes nothing and also works in a game.
+[*]A series settings notice is no longer dropped because an earlier one is still on screen.
+[*]Testing so far: offline checks and one in-game run by the change's author. An independent in-game test is still pending and planned for after 29 December 2026.
+[/list]
+```
+
+**Change note** (0.5.0):
 
 ```
 [b]HART. Mod Pack Patch 0.5.0[/b]
