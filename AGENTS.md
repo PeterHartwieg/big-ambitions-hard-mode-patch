@@ -1,20 +1,17 @@
-# HART. Mode Patch
+# HART. Mod Pack Patch (`HardModePatch`)
 
-A public Big Ambitions mod that patches other authors' Workshop mods at runtime with Harmony. Read `docs/plan.md` before changing what a patch does.
+Runtime Harmony patches for Big Ambitions Workshop mods. Read `docs/plan.md` before changing patch behavior, `docs/performance-ownership.md` for the City Performance split, and `docs/rlo-compatibility.md` for RLO updates.
 
-Mod ownership (Peter, 22 October 2026): City Performance owns performance changes and diagnostics. HART. Mode Patch owns cross-mod compatibility and the modpack's intended gameplay, economy and balance. Bakery Help discovery/build scheduling and Hyperreal lamp discovery belong only to City Performance; Bakery prices and Hyperreal map-return compatibility belong to HART. Mode Patch. HMP 0.4.2 and CP 0.4.4 implemented this split; HMP 0.5.0 pairs with CP 0.5.0. Preserve legacy conflict refusal so older HMP discovery hooks cannot run alongside CP's replacement. Incidental caches needed for gameplay rules stay with those rules.
+## Commands
+- Build: `tools/build.sh`
+- Core tests: `dotnet test tests/HardModePatch.Core.Tests.csproj`
+- Offline checks: `tools/check-all.sh <targetsDir> <unreviewedRloDll> <dynamicRivalsDll> <rivalBalanceDll>`
+- Package: `tools/package.sh` (Workshop copy in `workshop/WORKSHOP.md`, notes in `CHANGELOG.md`)
 
-Performance contribution routing (Peter, 18 October 2026): performance fixes requiring Harmony ship through City Performance in the HART modpack. Improvements to another project's own code that do not require Harmony should go upstream as PRs to its owning repository. A source change or candidate build does not establish installation or runtime validation.
-
-- Never commit game DLLs, Harmony, other authors' mod DLLs or their decompiled code. Reference their methods by name only.
-- One file per target mod in `src/`, implementing `ITargetPatch`. `ResolveHooks` must list every method the patch touches, so a changed target is caught before anything is patched.
-- Pure logic (rules, numbers, decisions) goes in `Core/` with a test. `Core/` has no game or Unity references.
-- When a target mod updates: diff its decompiled code against the reviewed version, then add the new hash prefix to `Core/Targets.cs` or fix the patch.
-- Every behaviour change gets a rule on the options page, defaulting to the hard value, with an English label in `config/Locales/en.json`.
-- Keep implemented and planned patches apart in the README. Don't describe in-game behaviour as tested until it has been checked in a save.
-- Build with `tools/build.sh`; test with `dotnet test tests/HardModePatch.Core.Tests.csproj`.
-
-Release and RLO (22 October 2026):
-- Real Life Overhaul features run only on a reviewed RLO hash (`Core/Targets.cs`, `src/RloGate.cs`). For a new RLO: diff its source against the last reviewed tag for every member listed in `docs/rlo-compatibility.md`, run `tools/check-all.sh`, then add the hash prefix and a review row there.
-- The series values live in `Core/SeriesSettings.cs` only; `tools/export-series-settings.ps1` repeats the list and `tools/SettingsCheck` fails when they differ.
-- Package with `tools/package.sh`; Workshop text is `workshop/WORKSHOP.md`, release notes `CHANGELOG.md`.
+## Constraints
+- Ownership: City Performance owns performance/diagnostics (including Harmony perf fixes, Bakery Help discovery, and Hyperreal lamp discovery); this mod owns cross-mod compatibility, economy/balance, Bakery prices, and Hyperreal map-return. Preserve legacy conflict refusal. Non-Harmony fixes for other mods go upstream.
+- Never commit game DLLs, Harmony, other authors' mod DLLs, or decompiled code; reference target methods by name only.
+- Keep pure logic in `Core/` (no game/Unity refs) with unit tests. Use one `ITargetPatch` file per target mod in `src/`, listing every touched method in `ResolveHooks`.
+- Target/RLO updates: RLO features run only on reviewed hashes (`Core/Targets.cs`, `src/RloGate.cs`). Diff updated target code against the reviewed version and run `tools/check-all.sh` before adding a hash prefix (and add a review row to `docs/rlo-compatibility.md` for RLO).
+- Every behavior change gets an option defaulting to the hard value with an English label in `config/Locales/en.json`. Keep `Core/SeriesSettings.cs` and `tools/export-series-settings.ps1` in sync (`tools/SettingsCheck` enforces parity).
+- Keep implemented and planned patches separate in `README.md`; don't mark behavior as in-game tested without running it in a save.
